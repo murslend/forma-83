@@ -22,3 +22,5 @@
 .guide-done{margin-top:16px}
 body.guide-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.guide-dialog{scroll-behavior:auto}}
+
+.guide-visual{margin:16px 0 0;padding:12px;border:1px solid #3b6253;border-radius:16px;background:#0d1d1b}.guide-visual[hidden],.guide-visual button[hidden]{display:none}.guide-visual svg{display:block;width:100%;height:auto;max-height:240px;background:#112722;border-radius:12px}.guide-visual-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.guide-visual-controls button{flex:1;min-height:44px;background:#24453d;border:1px solid #547569;color:#e5f3d9;border-radius:10px;font-size:12px;padding:8px}.guide-visual .smallnote{margin:8px 0 0;font-size:11px}
