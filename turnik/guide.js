@@ -173,15 +173,15 @@ const GUIDES={
 const P=(...xy)=>xy;
 const stand=P(150,33,150,56,150,112,140,84,160,84,139,112,161,112,143,147,157,147,140,182,160,182);
 const squat=P(143,76,151,98,176,139,126,112,136,112,108,119,118,119,139,142,148,142,140,182,160,182);
-const hinge=P(102,79,119,95,172,121,119,121,127,121,119,151,127,151,151,150,164,150,145,182,163,182);
-const row=P(102,79,119,95,172,121,151,94,159,99,141,111,149,116,151,150,164,150,145,182,163,182);
+const hinge=P(104,75,121,93,174,121,130,120,138,120,139,151,147,151,151,150,159,150,150,182,158,182);
+const row=P(104,75,121,93,174,121,151,85,157,91,141,110,149,115,151,150,159,150,150,182,158,182);
 const pull0=P(150,77,150,99,150,148,117,69,183,69,113,35,187,35,139,165,161,165,139,182,161,182);
 const pull1=P(150,12,150,36,150,86,109,66,191,66,113,35,187,35,139,116,161,116,139,151,161,151);
 const push0=P(78,100,98,117,172,135,97,145,106,145,97,177,106,177,214,152,222,152,257,174,265,174);
 const push1=P(69,147,91,157,168,164,130,165,138,165,97,177,106,177,214,170,222,170,257,174,265,174);
 const plank=P(78,122,98,135,172,149,98,177,108,177,128,177,138,177,214,161,222,161,257,174,265,174);
-const lunge0=P(146,32,146,56,146,112,132,81,161,81,130,111,163,111,123,147,180,147,105,182,200,182);
-const lunge1=P(146,62,146,85,146,138,132,110,161,110,130,140,163,140,105,140,182,173,105,182,200,182);
+const lunge0=P(146,32,146,56,146,112,132,81,161,81,130,111,163,111,141,147,151,147,137,182,155,182);
+const lunge1=P(150,62,150,85,150,138,136,110,163,110,134,140,165,140,105,138,170,174,105,182,211,182);
 const bridge0=P(67,164,90,172,160,177,117,177,118,173,142,177,142,173,204,120,213,122,230,182,240,182);
 const bridge1=P(67,164,90,172,160,130,117,177,118,173,142,177,142,173,204,120,213,122,230,182,240,182);
 const dead0=P(61,166,83,173,151,173,83,133,91,133,83,93,91,93,151,117,160,117,198,117,207,117);
@@ -197,11 +197,25 @@ const armsUp=P(150,33,150,56,150,112,114,55,186,55,91,35,209,35,143,147,157,147,
 const armsMid=P(150,33,150,56,150,112,118,70,182,70,86,80,214,80,143,147,157,147,140,182,160,182);
 const heel=P(150,25,150,48,150,104,140,76,160,76,139,104,161,104,143,139,157,139,140,174,160,174);
 const demos={pull:[pull0,pull1,'bar'],push:[push0,push1],squat:[stand,squat],plank:[plank,plank,'','Удерживай корпус неподвижно'],bridge:[bridge0,bridge1],lunge:[lunge0,lunge1],deadbug:[dead0,dead1],step:[step0,step1,'step'],sideplank:[side,side,'','Удерживай положение, затем смени сторону'],bird:[bird0,bird1],rdl:[stand,hinge,'weight'],barrow:[hinge,row,'weight'],walk:[walkA,walkB],shoulders:[armsMid,armsUp],twists:[stand,hinge,'','Схема наклона; повороты смотри в описании'],calf:[stand,heel,'heel']};
-let anim=0,activeDemo=null,playing=false,elapsed=0,last=0,atEnd=false;
+const sourceMap={
+pull:['NASM — Pull-Up','https://www.nasm.org/resource-center/exercise-library/pull-up'],
+push:['NASM — Push-Up','https://www.nasm.org/resource-center/exercise-library/push-up'],
+rdl:['NASM — Romanian Deadlift','https://www.nasm.org/resource-center/exercise-library/romanian-deadlift-barbell'],
+barrow:['ACE — Bent-Over Row','https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/'],
+lunge:['Harvard Health — Reverse Lunge','https://www.health.harvard.edu/exercise-and-fitness/try-this-take-a-step-back'],
+plank:['ACE — Front Plank','https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/'],
+squat:['ACE — библиотека упражнений','https://www.acefitness.org/resources/everyone/exercise-library/'],
+bridge:['NASM — библиотека упражнений','https://www.nasm.org/resource-center/exercise-library'],
+deadbug:['NASM — библиотека упражнений','https://www.nasm.org/resource-center/exercise-library'],
+step:['ACE — библиотека упражнений','https://www.acefitness.org/resources/everyone/exercise-library/'],
+sideplank:['NASM — библиотека упражнений','https://www.nasm.org/resource-center/exercise-library'],
+bird:['NASM — библиотека упражнений','https://www.nasm.org/resource-center/exercise-library']};
+const arrows={pull:[[228,139,228,64,'Корпус вверх'],[198,58,198,103,'Локти вниз']],push:[[53,80,53,144,'Грудь вниз'],[270,153,270,112,'Затем вверх']],rdl:[[179,103,219,103,'Таз назад'],[92,112,92,155,'Гриф вниз']],barrow:[[95,157,95,109,'Гриф к корпусу']],lunge:[[173,172,221,172,'Шаг назад'],[242,83,242,135,'Таз вниз']],plank:[],squat:[[211,70,211,137,'Таз вниз']],bridge:[[158,158,158,106,'Таз вверх']],deadbug:[[63,128,26,145,'Рука назад'],[208,118,260,150,'Нога вперёд']],step:[[265,164,265,90,'Подъём']],sideplank:[],bird:[[61,87,20,87,'Рука вперёд'],[220,89,272,89,'Нога назад']],walk:[[210,160,210,120,'Шаг']],shoulders:[[65,110,65,56,'Руки вверх']],twists:[[184,68,210,103,'Мягкий наклон']],calf:[[203,162,203,127,'Пятки вверх']]};
+const cues={pull:'Локти вниз · подбородок над перекладиной · без рывка',push:'Прямой корпус · локти около 45° · руки неподвижны',rdl:'Таз назад · колени слегка согнуты · гриф рядом с ногами',barrow:'Корпус неподвижен · локти назад · гриф к нижним рёбрам',lunge:'Шаг назад · передняя стопа на полу · заднее колено вниз',plank:'Локти под плечами · ровная линия корпуса · спокойное дыхание',sideplank:'Таз поднят · удерживай положение'};
+let anim=0,activeDemo=null,activeId='',playing=false,elapsed=0,last=0,atEnd=false;
 const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;}
-function drawDemo(t){
- const svg=by('guideArt');if(!activeDemo||!svg)return;
+function drawDemo(t,svg=by('guideArt')){if(!activeDemo||!svg)return;
  const [a,b,prop]=activeDemo,q=a.map((v,i)=>v+(b[i]-v)*t);
  const point=i=>[q[2*i],q[2*i+1]];
  const line=(x1,y1,x2,y2,stroke,width)=>svgEl('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'});
@@ -215,17 +229,18 @@ function drawDemo(t){
  nodes.push(svgEl('circle',{cx:q[0],cy:q[1],r:12,fill:'#e5f3d9',stroke:'#9dbea4','stroke-width':2}));
  if(prop==='weight'){const [x,y]=point(5);nodes.push(line(x-16,y,x+25,y,'#bfc9c5',4),svgEl('rect',{x:x-17,y:y-10,width:8,height:20,rx:2,fill:'#f9d68e'}),svgEl('rect',{x:x+17,y:y-10,width:8,height:20,rx:2,fill:'#f9d68e'}));}
  if(prop==='heel'){const [x,y]=point(9);nodes.push(line(x,y,x+8,183,'#c7f36e',5));}
- svg.replaceChildren(...nodes);
+ for(const [x1,y1,x2,y2] of (arrows[activeId]||[])){const ang=Math.atan2(y2-y1,x2-x1),l=8;nodes.push(line(x1,y1,x2,y2,'#ffb45c',3));nodes.push(svgEl('path',{d:'M '+(x2-l*Math.cos(ang-.55))+' '+(y2-l*Math.sin(ang-.55))+' L '+x2+' '+y2+' L '+(x2-l*Math.cos(ang+.55))+' '+(y2-l*Math.sin(ang+.55)),stroke:'#ffb45c','stroke-width':3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}));}
+ while(svg.firstChild)svg.removeChild(svg.firstChild);for(const node of nodes)svg.appendChild(node);
 }
 function tickDemo(ts){if(!playing)return;if(!last)last=ts;elapsed+=Math.min(80,ts-last);last=ts;drawDemo((1-Math.cos(elapsed/2800*2*Math.PI))/2);anim=requestAnimationFrame(tickDemo);}
 function pauseDemo(){playing=false;cancelAnimationFrame(anim);last=0;by('guidePlay').textContent='▶ Воспроизвести';}
 function playDemo(){if(!activeDemo||activeDemo[0]===activeDemo[1])return;playing=true;last=0;by('guidePlay').textContent='Ⅱ Пауза';anim=requestAnimationFrame(tickDemo);}
-function showDemo(id){pauseDemo();activeDemo=demos[id]||null;elapsed=0;atEnd=false;by('guideVisual').hidden=!activeDemo;if(!activeDemo)return;drawDemo(0);const hold=activeDemo[0]===activeDemo[1];by('guidePlay').hidden=hold;by('guidePhase').hidden=hold;by('guidePhase').textContent='Конечное положение';by('guideVisualNote').textContent=activeDemo[3]||'Упрощённая схема движения; сверяйся с текстовой техникой ниже.';if(!hold&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playDemo();}
+function showDemo(id){pauseDemo();activeId=id;activeDemo=demos[id]||null;elapsed=0;atEnd=false;by('guideVisual').hidden=!activeDemo;if(!activeDemo)return;drawDemo(0);drawDemo(0,by('guideStartArt'));drawDemo(1,by('guideEndArt'));by('guideCue').textContent=cues[id]||(arrows[id]||[]).map(a=>a[4]).join(' · ');const source=sourceMap[id];const link=by('guideSource');link.hidden=!source;if(source){link.href=source[1];link.textContent=source[0]+' — источник техники';}const hold=activeDemo[0]===activeDemo[1];by('guidePlay').hidden=hold;by('guidePhase').hidden=hold;by('guideFrames').hidden=hold;by('guidePhase').textContent='Конечное положение';by('guideVisualNote').textContent=activeDemo[3]||'Упрощённая схема движения; сверяйся с текстовой техникой ниже.';if(!hold&&(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches))playDemo();}
 
 const dialog=document.createElement('dialog');
 dialog.className='guide-dialog';dialog.id='exerciseGuide';
 dialog.setAttribute('aria-labelledby','guideTitle');
-dialog.innerHTML='<div class="guide-panel"><div class="guide-top"><div><div class="eyebrow">ИНСТРУКЦИЯ К УПРАЖНЕНИЮ</div><h2 id="guideTitle"></h2></div><button type="button" class="guide-close" id="guideClose" aria-label="Закрыть">×</button></div><section id="guideVisual" class="guide-visual"><svg id="guideArt" viewBox="0 -15 300 210" role="img" aria-label="Схема упражнения"></svg><div class="guide-visual-controls"><button type="button" id="guidePlay">▶ Воспроизвести</button><button type="button" id="guidePhase">Конечное положение</button></div><p id="guideVisualNote" class="smallnote"></p></section><h3>Как выполнять</h3><ol class="guide-steps" id="guideSteps"></ol><h3>Дыхание</h3><p class="guide-copy" id="guideBreath"></p><h3>Частые ошибки</h3><p class="guide-copy" id="guideAvoid"></p><div class="guide-hint"><h3>Как облегчить упражнение</h3><p class="guide-copy" id="guideEasy"></p></div><p class="smallnote">Остановись при боли, головокружении или необычной одышке.</p><button type="button" id="guideDone" class="primary full guide-done">Понятно</button></div>';
+dialog.innerHTML='<div class="guide-panel"><div class="guide-top"><div><div class="eyebrow">ИНСТРУКЦИЯ К УПРАЖНЕНИЮ</div><h2 id="guideTitle"></h2></div><button type="button" class="guide-close" id="guideClose" aria-label="Закрыть">×</button></div><section id="guideVisual" class="guide-visual"><svg id="guideArt" viewBox="0 -15 300 210" role="img" aria-label="Схема упражнения"></svg><div class="guide-visual-controls"><button type="button" id="guidePlay">▶ Воспроизвести</button><button type="button" id="guidePhase">Конечное положение</button></div><p id="guideCue" class="guide-cue"></p><div id="guideFrames" class="guide-frames"><figure><svg id="guideStartArt" viewBox="0 -15 300 210" role="img" aria-label="Начальное положение"></svg><figcaption>1. Начало</figcaption></figure><figure><svg id="guideEndArt" viewBox="0 -15 300 210" role="img" aria-label="Конечное положение"></svg><figcaption>2. Конец</figcaption></figure></div><p id="guideVisualNote" class="smallnote"></p><a id="guideSource" class="guide-source" target="_blank" rel="noopener noreferrer"></a></section><h3>Как выполнять</h3><ol class="guide-steps" id="guideSteps"></ol><h3>Дыхание</h3><p class="guide-copy" id="guideBreath"></p><h3>Частые ошибки</h3><p class="guide-copy" id="guideAvoid"></p><div class="guide-hint"><h3>Как облегчить упражнение</h3><p class="guide-copy" id="guideEasy"></p></div><p class="smallnote">Остановись при боли, головокружении или необычной одышке.</p><button type="button" id="guideDone" class="primary full guide-done">Понятно</button></div>';
 document.body.appendChild(dialog);
 const by=id=>document.getElementById(id);
 let returnFocus=null;
@@ -235,11 +250,11 @@ function openGuide(id,from){
  const list=by('guideSteps');list.replaceChildren();
  g.steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;list.appendChild(li);});
  by('guideBreath').textContent=g.breath;by('guideAvoid').textContent=g.avoid;by('guideEasy').textContent=g.easy;
- if(!dialog.open)dialog.showModal();
  showDemo(id);
+ if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
  document.body.classList.add('guide-open');dialog.scrollTop=0;by('guideClose').focus();
 }
-function closeGuide(){if(dialog.open)dialog.close();}
+function closeGuide(){if(dialog.open){if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');pauseDemo();document.body.classList.remove('guide-open');}}}
 document.addEventListener('click',event=>{const button=event.target.closest('button[data-guide]');if(button)openGuide(button.dataset.guide,button);});
 by('guidePlay').addEventListener('click',()=>playing?pauseDemo():playDemo());
 by('guidePhase').addEventListener('click',()=>{pauseDemo();atEnd=!atEnd;elapsed=atEnd?1400:0;drawDemo(atEnd?1:0);by('guidePhase').textContent=atEnd?'Начальное положение':'Конечное положение';});
