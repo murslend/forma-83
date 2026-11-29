@@ -24,3 +24,5 @@ body.guide-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.guide-dialog{scroll-behavior:auto}}
 
 .guide-visual{margin:16px 0 0;padding:12px;border:1px solid #3b6253;border-radius:16px;background:#0d1d1b}.guide-visual[hidden],.guide-visual button[hidden]{display:none}.guide-visual svg{display:block;width:100%;height:auto;max-height:240px;background:#112722;border-radius:12px}.guide-visual-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.guide-visual-controls button{flex:1;min-height:44px;background:#24453d;border:1px solid #547569;color:#e5f3d9;border-radius:10px;font-size:12px;padding:8px}.guide-visual .smallnote{margin:8px 0 0;font-size:11px}
+
+.guide-cue{font-size:13px;font-weight:700;color:#ffca82;line-height:1.45;margin:10px 0}.guide-frames{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.guide-frames[hidden]{display:none}.guide-frames figure{margin:0;min-width:0}.guide-frames figcaption{font-size:11px;text-align:center;color:#c9ddd1;padding-top:5px}.guide-source{display:block;color:#80d8c3;text-decoration:underline;font-size:12px;margin:12px 0 2px;line-height:1.5}.guide-source[hidden]{display:none}
