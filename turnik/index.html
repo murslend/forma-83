@@ -146,7 +146,7 @@ body.guide-open{overflow:hidden}
 </style>
 <link rel="stylesheet" href="coach.css">
 <style id="bodytur-static-cards">
-/* Bodytur v12: single full-width poster, one scroll container. */
+/* Bodytur v13: static exercise posters, full-width and natural aspect ratio. */
 #exerciseGuide{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#142727;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
 #exerciseGuide:not([open]){display:none}
 #exerciseGuide .guide-panel{max-width:760px;margin:0 auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
@@ -156,7 +156,7 @@ body.guide-open{overflow:hidden}
 #exerciseGuide .guide-close{flex:none}
 #exerciseGuide [hidden]{display:none!important}
 #exerciseGuide .bt-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;background:#f4f7f2;color:#14251e;border-radius:14px;padding:8px;margin:0 0 16px;font:15px/1.5 system-ui,-apple-system,sans-serif;overflow:visible}
-#exerciseGuide .bt-card img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;border-radius:8px;background:#fff}
+#exerciseGuide .bt-card img{display:block;width:100%;height:auto!important;max-width:100%;max-height:none!important;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:8px;background:#fff}
 #exerciseGuide .bt-card p{color:#26352d;font-size:13px;margin:10px 4px 4px}
 #exerciseGuide .bt-card .bt-small{color:#4a5b51;font-size:11px}
 #exerciseGuide .bt-card a{display:block;color:#246727;font-weight:700;text-decoration:underline;margin:10px 4px 6px;overflow-wrap:anywhere}
@@ -316,7 +316,7 @@ $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[
 $('resetButton').addEventListener('click',()=>{if(confirm('Удалить ВСЕ отмеченные тренировки и записи? Это нельзя отменить без резервной копии.')){const start=data.cycleStart;data=empty();data.cycleStart=start;save();selected=indexForToday();switchView('today');toast('Все отметки удалены');}});
 if(!storageAvailable){const p=document.createElement('p');p.textContent='Внимание: браузер не разрешает сохранять данные. Открой приложение через HTTPS-сайт в обычном Safari.';p.style='background:#563534;padding:12px;border-radius:13px;color:#ffe1de;font-size:13px;';document.querySelector('.app').prepend(p);}
 renderToday();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});}
 })();
 </script>
 <script id="embedded-guide">
@@ -537,7 +537,7 @@ function read(){return new Promise((resolve,reject)=>{const r=db.transaction('pa
 function write(value){return new Promise((resolve,reject)=>{const tx=db.transaction('packs','readwrite');tx.objectStore('packs').put(value,'cards');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
 function n(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e;}
 function safePack(p){if(!p||p.format!=='bodytur-posters-v1'||!p.cards||typeof p.cards!=='object')throw Error('Это не комплект Bodytur');const result={};for(const id of Object.keys(titles)){const value=p.cards[id];if(typeof value==='string'&&value.length<=900000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value))result[id]=value;}if(!Object.keys(result).length)throw Error('Нет подходящих карточек');return result;}
-const settings=document.getElementById('settingsView');const section=n('section');section.className='card';section.append(n('h2','Библиотека иллюстраций'));const status=n('p','Все 18 карточек доступны на сайте. Импорт нужен только для дополнительной локальной копии.');status.className='small';const button=n('button','Загрузить карточки');button.type='button';button.className='primary';const input=n('input');input.type='file';input.accept='.json,application/json';input.hidden=true;section.append(status,button,input);settings.append(section);
+const settings=document.getElementById('settingsView');const section=n('section');section.className='card';section.append(n('h2','Библиотека иллюстраций'),n('p','Bodytur v13 · статические карточки без анимации'));const status=n('p','Все 18 карточек доступны на сайте. Импорт нужен только для дополнительной локальной копии.');status.className='small';const button=n('button','Загрузить карточки');button.type='button';button.className='primary';const input=n('input');input.type='file';input.accept='.json,application/json';input.hidden=true;section.append(status,button,input);settings.append(section);
 function report(){status.textContent='Импортировано карточек на устройстве: '+Object.keys(posters).length+' из 18. История тренировок хранится отдельно.';}
 let ready=open().then(x=>{db=x;return read()}).then(p=>{posters=p;report();return true}).catch(()=>{status.textContent='Локальное хранилище недоступно. Можно использовать карточки, опубликованные на сайте.';return false});
 button.onclick=()=>input.click();
@@ -548,7 +548,7 @@ function mount(id){
  const seq=++token;
  document.getElementById('bt-poster-card')?.remove();
  const slot=document.getElementById('guideVisual'),dialog=document.getElementById('exerciseGuide');
- if(!slot||!titles[id])return;
+ if(!slot||!dialog||!titles[id])return;
  const box=n('article');box.id='bt-poster-card';box.className='bt-card';
  const image=n('img');image.alt=titles[id]+' — техника выполнения';image.decoding='async';image.loading='eager';
  const state=n('p','Загрузка карточки…');state.className='bt-card-status';state.setAttribute('role','status');
@@ -560,7 +560,7 @@ function mount(id){
  let triedLocal=false;
  image.onload=()=>{if(seq!==token)return;state.hidden=true;image.hidden=false;};
  image.onerror=async()=>{if(seq!==token)return;if(!triedLocal){triedLocal=true;await ready;if(seq!==token)return;if(posters[id]){image.src=posters[id];return;}}state.textContent='Изображение недоступно. Текстовая инструкция находится ниже. Можно загрузить комплект в настройках.';image.hidden=true;};
- image.src='./cards/'+id+'.jpg';
+ image.src='./cards/'+id+'.jpg?v=13';
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-guide]');if(b)mount(b.dataset.guide)});
 })();
