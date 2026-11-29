@@ -1,3 +1,4 @@
+
 .guide-trigger{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:1px 0 2px;border:0;background:none;color:var(--text);min-height:44px;justify-content:center}
 .guide-trigger strong{font-size:16px;line-height:1.28}
 .guide-affordance{font-size:12px;color:var(--sea);text-decoration:underline;text-underline-offset:3px;font-weight:750}
@@ -26,3 +27,20 @@ body.guide-open{overflow:hidden}
 .guide-visual{margin:16px 0 0;padding:12px;border:1px solid #3b6253;border-radius:16px;background:#0d1d1b}.guide-visual[hidden],.guide-visual button[hidden]{display:none}.guide-visual svg{display:block;width:100%;height:auto;max-height:240px;background:#112722;border-radius:12px}.guide-visual-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.guide-visual-controls button{flex:1;min-height:44px;background:#24453d;border:1px solid #547569;color:#e5f3d9;border-radius:10px;font-size:12px;padding:8px}.guide-visual .smallnote{margin:8px 0 0;font-size:11px}
 
 .guide-cue{font-size:13px;font-weight:700;color:#ffca82;line-height:1.45;margin:10px 0}.guide-frames{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.guide-frames[hidden]{display:none}.guide-frames figure{margin:0;min-width:0}.guide-frames figcaption{font-size:11px;text-align:center;color:#c9ddd1;padding-top:5px}.guide-source{display:block;color:#80d8c3;text-decoration:underline;font-size:12px;margin:12px 0 2px;line-height:1.5}.guide-source[hidden]{display:none}
+
+
+/* Bodytur v12: single full-width poster, one scroll container. */
+#exerciseGuide{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#142727;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+#exerciseGuide:not([open]){display:none}
+#exerciseGuide .guide-panel{max-width:760px;margin:0 auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
+#exerciseGuide .guide-top{position:sticky;top:0;z-index:5;align-items:center;background:#142727;padding:calc(12px + env(safe-area-inset-top)) 0 12px;border-bottom:1px solid #45655b;margin-bottom:12px}
+#exerciseGuide .guide-top>div{min-width:0}
+#exerciseGuide .guide-top h2{font-size:clamp(19px,5vw,25px);overflow-wrap:anywhere;margin:4px 0 0}
+#exerciseGuide .guide-close{flex:none}
+#exerciseGuide [hidden]{display:none!important}
+#exerciseGuide .bt-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;background:#f4f7f2;color:#14251e;border-radius:14px;padding:8px;margin:0 0 16px;font:15px/1.5 system-ui,-apple-system,sans-serif;overflow:visible}
+#exerciseGuide .bt-card img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;border-radius:8px;background:#fff}
+#exerciseGuide .bt-card p{color:#26352d;font-size:13px;margin:10px 4px 4px}
+#exerciseGuide .bt-card .bt-small{color:#4a5b51;font-size:11px}
+#exerciseGuide .bt-card a{display:block;color:#246727;font-weight:700;text-decoration:underline;margin:10px 4px 6px;overflow-wrap:anywhere}
+@media(min-width:800px){#exerciseGuide{width:min(760px,100%);height:100dvh;margin:0 auto}}

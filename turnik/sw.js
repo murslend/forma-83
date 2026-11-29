@@ -1,6 +1,6 @@
 /* bodytur: offline caching, prefer latest published version */
-const CACHE='bodytur-all-18-v11';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-bodytur-192.png','./icon-bodytur-512.png','./guide.js','./guide.css','./coach.js','./coach.css'];
+const CACHE='bodytur-static-cards-v12';
+const ASSETS=["./cards/push.jpg","./cards/lunge.jpg","./cards/plank.jpg","./cards/squat.jpg","./cards/bridge.jpg","./cards/deadbug.jpg","./cards/step.jpg","./cards/sideplank.jpg","./cards/bird.jpg","./cards/scap.jpg","./cards/barrow.jpg","./cards/pike.jpg","./cards/walk.jpg","./cards/shoulders.jpg","./cards/twists.jpg","./cards/calf.jpg","./cards/pull.jpg","./cards/rdl.jpg",'./','./index.html','./manifest.webmanifest','./icon-bodytur-192.png','./icon-bodytur-512.png','./guide.js','./guide.css','./coach.js','./coach.css'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))));self.clients.claim();});
 self.addEventListener('fetch',event=>{
