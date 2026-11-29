@@ -33,7 +33,7 @@ function refreshCoach(){
     reason='Для сравнения пока нет записей аналогичной тренировки предыдущей недели.';
   }
  }
- else if(kind==='strength'){advice='Начни с плановых рабочих подходов. Сохраняй 1–3 повтора в запасе и записывай фактические результаты.';
+ else if(kind==='strength'){advice='Начни с плановых рабочих подходов. Сохраняй 2–3 повтора в запасе, записывай фактические результаты и оценку нагрузки каждого упражнения.';
   reason='Указаны исходные максимумы около 6 подтягиваний и 30 отжиманий.';}
  else if(kind==='rest'){advice='День отдыха: восстановление входит в программу. Спокойная прогулка допустима по самочувствию.';reason='Не нужно компенсировать пропуски тренировками подряд.';}
  else{advice='Сегодня достаточно прогулки и лёгкой суставной разминки. Если есть сильная усталость, сократи продолжительность.';reason='Силовые занятия распределены с учётом дней восстановления.';}
@@ -60,6 +60,7 @@ function makeReport(){
    if(recordedNumber(d.mood)!==null)mood.push(Number(d.mood));
   }
   for(let n=0;n<7;n++){const date=addDay(start,w*7+n),d=days[date]||{};for(const [id,label] of [['rdl','Румынская тяга'],['barrow','Тяга в наклоне']]){const sets=d.sets?.[id];if(Array.isArray(sets)||recordedNumber(d.loads?.[id])!==null)lines.push(date+' · '+label+': '+(recordedNumber(d.loads?.[id])===null?'вес не указан':d.loads[id]+' кг')+', повторы '+(Array.isArray(sets)?sets.join('/'):'не указаны'));}}
+  for(let n=0;n<7;n++){const date=addDay(start,w*7+n),d=days[date]||{};for(const [id,effort] of Object.entries(d.effort||{})){const labels={ready:'уверенно',ok:'закрепить',hard:'тяжело'};lines.push(date+' · '+id+': цель '+(d.targets?.[id]??'не записана')+', подходы '+(d.sets?.[id]||[]).join('/')+', оценка '+(labels[effort]||'нет'));}}
   tp+=weekPull;tu+=weekPush;
   const tk=start===START?String(w+1):start+':'+(w+1),t=test[tk]||{};
   const maxes=[];if(recordedNumber(t.pull)!==null)maxes.push('макс. подтягиваний '+t.pull);if(recordedNumber(t.push)!==null)maxes.push('макс. отжиманий '+t.push);
