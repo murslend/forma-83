@@ -1,5 +1,5 @@
 /* bodytur: offline caching, prefer latest published version */
-const CACHE='bodytur-progress-20261129-v8';
+const CACHE='bodytur-photo-cards-v9';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-bodytur-192.png','./icon-bodytur-512.png','./guide.js','./guide.css','./coach.js','./coach.css'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))));self.clients.claim();});
