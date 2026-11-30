@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#10211d">
+ <meta name="robots" content="noindex">
+ <meta name="referrer" content="no-referrer">
+ <title>Bodytur · Мои тренировки</title>
+ <link rel="manifest" href="./manifest.webmanifest">
+ <link rel="apple-touch-icon" href="../icon-bodytur-192.png">
+ <link rel="stylesheet" href="./app.css?v=1">
+ <script type="module" src="./app.js?v=1"></script>
+</head>
+<body>
+<main>
+ <header><img src="../icon-bodytur-192.png" alt="" width="42" height="42"><div><strong>bodytur</strong><small>Отдельный профиль</small></div></header>
+ <section class="hero"><div class="eyebrow">ДОМАШНЯЯ ПРОГРАММА · 3 ДНЯ</div><h1>Мои тренировки</h1><p>Штанга, гантели, резинка и турник. Отмечай подходы и открывай карточки техники прямо в плане.</p></section>
+ <nav aria-label="Разделы"><button id="training-tab" aria-current="page">План</button><button id="cards-tab">Карточки</button><button id="settings-tab">Прогресс</button></nav>
+ <p id="storage" role="alert" hidden>Браузер не сохраняет записи. Сделай резервную копию перед закрытием страницы.</p>
+ <section id="training" aria-label="План">
+  <div class="week"><button id="back" aria-label="Предыдущая неделя">‹</button><strong id="range"></strong><button id="forward" aria-label="Следующая неделя">›</button></div>
+  <div id="sessions" class="sessions" aria-label="Выбор тренировки"></div>
+  <p class="details" id="intro"></p><section id="routine" aria-label="Упражнения"></section>
+  <p class="details">Начни с 5–7 минут лёгкой разминки. Не тренируйся до отказа. При боли остановись; программа не предназначена для лечения боли в спине.</p>
+ </section>
+ <section id="cards" aria-label="Библиотека" hidden><h2>Библиотека техники</h2><p class="details">Статические иллюстрации и текстовые инструкции, без анимации.</p><div id="library"></div></section>
+ <section id="settings" aria-label="Прогресс и настройки" hidden>
+  <h2>Прогресс</h2><div id="history" class="box"></div>
+  <h2>Дни тренировок</h2><form id="schedule" class="box"><div id="schedule-fields"></div><button class="accent" type="submit">Сохранить дни</button><p id="schedule-status" role="status"></p></form>
+  <h2>Резервная копия</h2><div class="box"><p>Записи остаются в этом браузере. Аккаунта и синхронизации нет. Для переноса на другой телефон сохрани JSON и восстанови его там.</p><div class="actions"><button id="backup" class="accent">Сохранить JSON</button><button id="restore">Восстановить</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="backup-status" role="status"></p></div>
+ </section>
+</main>
+<dialog id="guide" aria-labelledby="guide-title"><div class="guide-head"><h2 id="guide-title"></h2><button id="close-guide" type="button" aria-label="Закрыть">×</button></div><div id="guide-body"></div></dialog>
+</body>
+</html>
